@@ -1,0 +1,26 @@
+name: Relatar erro
+description: Algo não funcionou como deveria
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**Não cole certificado, senha, CNPJ, CPF ou XML de nota real.** Troque por dados fictícios."
+  - type: textarea
+    id: ocorrido
+    attributes:
+      label: O que aconteceu
+      description: Inclua o código de rejeição, se houver (por exemplo, E0202).
+    validations:
+      required: true
+  - type: textarea
+    id: reproduzir
+    attributes:
+      label: Como reproduzir
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Versão e sistema operacional
+    validations:
+      required: true

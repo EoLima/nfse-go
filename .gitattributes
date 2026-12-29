@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# Comparados byte a byte nos testes
+**/testdata/** -text
+# Arquivos oficiais, sem alteração
+schemas/** -text

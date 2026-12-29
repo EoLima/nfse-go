@@ -1,0 +1,10 @@
+name: Sugerir melhoria
+description: Um caso de uso que o projeto não atende
+labels: [enhancement]
+body:
+  - type: textarea
+    id: caso
+    attributes:
+      label: O que você precisa fazer
+    validations:
+      required: true
