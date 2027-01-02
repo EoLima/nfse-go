@@ -86,8 +86,8 @@ Junte **todos** os erros e devolva de uma vez, cada um com o caminho do campo (`
 | `emissao` | tem fuso, de hora cheia, entre -11:00 e +12:00 | XSD |
 | `competencia` | data válida, não posterior ao dia da `emissao` | Anexo I, E0015 |
 | municípios | 7 dígitos | XSD |
-| CNPJ | 14 posições, `0-9A-Z`, dígitos verificadores certos | XSD, E0080, E0188 |
-| CPF | 11 dígitos, dígitos verificadores certos | XSD |
+| CNPJ | 14 posições, `0-9A-Z`, dígitos verificadores certos, diferente de `00000000000000` | XSD, E0080, E0188 (só zeros: regra nossa) |
+| CPF | 11 dígitos, dígitos verificadores certos, não todos iguais | XSD; Anexo I, E0206 (todos iguais: regra nossa) |
 | prestador e tomador | raízes de CNPJ (8 posições) diferentes | Anexo I, E0202 |
 | `nome` | 1 a 300 caracteres, não só espaços | XSD (só espaços: regra nossa) |
 | `codigo_tributacao_nacional` | 6 dígitos | XSD |
@@ -97,13 +97,17 @@ Junte **todos** os erros e devolva de uma vez, cada um com o caminho do campo (`
 
 **Dígito verificador do CNPJ com letras:** cada posição vale o código ASCII menos 48 (`0` vale 0, `A` vale 17). Os pesos vão de 2 a 9 da direita para a esquerda e recomeçam. Resto da divisão por 11 menor que 2 dá dígito 0; senão, 11 menos o resto. Os dois últimos dígitos são sempre numéricos.
 
+**Dígito verificador do CPF:** os pesos vão de 2 em diante, da direita para a esquerda, sem recomeçar. O resto segue a mesma regra do CNPJ: menor que 2 dá dígito 0; senão, 11 menos o resto. CONFIRMAR: cálculo sem fonte oficial.
+
+**Números repetidos (regra nossa):** a conta dos dígitos fecha nos dez CPFs de dígitos iguais (`00000000000` a `99999999999`) e no CNPJ `00000000000000`. Recuse todos com a mensagem `número com todos os dígitos iguais`.
+
 Limites em caracteres contam runas, não bytes: `ã` é um caractere.
 
 ## Testes
 
 Escreva nesta ordem e pare para revisão antes de implementar.
 
-1. **CNPJ e CPF.** Válidos: `11222333000181`, `11444777000161`, `12ABC34501DE35`, CPF `52998224725`. Inválidos: último dígito trocado, tamanho errado, letra minúscula.
+1. **CNPJ e CPF.** Válidos: `11222333000181`, `11444777000161`, `12ABC34501DE35`, CPF `52998224725`, `11144477735`, `10000003700`. Inválidos: último dígito trocado, tamanho errado, letra minúscula, os dez CPFs de dígitos repetidos e o CNPJ `00000000000000`.
 2. **Id.** Os dois exemplos abaixo, mais um com CNPJ alfanumérico.
 3. **Exemplo MEI** (o JSON acima), byte a byte:
 
