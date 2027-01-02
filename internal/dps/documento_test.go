@@ -86,7 +86,7 @@ func TestValidarCPF(t *testing.T) {
 		{"só o primeiro dígito verificador errado", "52998224733", erroDV},
 		{"vazio", "", ""},
 		{"10 dígitos", "5299822421", ""},
-		{"12 dígitos", "529982247170", ""},
+		{"12 dígitos", "529982247175", ""},
 		{"letra", "52998224a63", ""},
 		{"com máscara", "529.982.247-25", ""},
 	}
